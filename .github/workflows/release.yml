@@ -1,0 +1,50 @@
+name: Release Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run test suite and linter
+        run: |
+          python -m pytest -v
+          python -m ruff check agent tests scripts
+          node --check extension/background/service-worker.js
+          node --check extension/content/portal-autofill.js
+          node --check extension/popup/popup.js
+
+      - name: Build extension ZIP and Windows EXE
+        run: |
+          python scripts/package_extension.py
+          python scripts/build_exe.py
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create $env:GITHUB_REF_NAME dist/wifi-portal-autologin-extension.zip dist/WifiAutoLogin.exe --title "Release $env:GITHUB_REF_NAME" --generate-notes

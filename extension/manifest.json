@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Wi-Fi Portal Auto-Login",
+  "version": "1.0.0",
+  "description": "Automatically signs into Sophos and Cyberoam captive portals and keeps your Wi-Fi session alive.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "notifications",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://192.168.176.1:8090/*",
+    "https://192.168.176.1:8090/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Wi-Fi Portal Auto-Login",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://192.168.176.1:8090/*",
+        "https://192.168.176.1:8090/*"
+      ],
+      "js": [
+        "content/portal-autofill.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

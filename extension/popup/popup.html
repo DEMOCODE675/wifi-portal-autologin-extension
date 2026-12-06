@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Wi-Fi Portal Auto-Login</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-row">
+        <h1>Wi-Fi Portal Auto-Login</h1>
+        <span id="status-badge" class="badge badge-idle">Idle</span>
+      </div>
+      <p id="status-detail" class="status-detail" role="status" aria-live="polite">
+        Loading status...
+      </p>
+    </header>
+
+    <form id="settings-form" novalidate>
+      <div class="field">
+        <label for="portal-url">Portal URL <span aria-hidden="true">*</span></label>
+        <input
+          id="portal-url"
+          name="portalBaseUrl"
+          type="url"
+          required
+          autocomplete="url"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="next"
+          aria-describedby="portal-url-hint"
+          data-error="portal-url-error"
+        >
+        <span id="portal-url-hint" class="hint">Default: http://192.168.176.1:8090</span>
+        <div id="portal-url-error" class="error-msg">
+          <span role="img" aria-label="Error">!</span> Enter a valid HTTP or HTTPS portal URL.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="username">Username <span aria-hidden="true">*</span></label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          required
+          autocomplete="username"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="next"
+          data-error="username-error"
+        >
+        <div id="username-error" class="error-msg">
+          <span role="img" aria-label="Error">!</span> Enter your Wi-Fi portal username.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password <span aria-hidden="true">*</span></label>
+        <div class="password-row">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            enterkeyhint="done"
+            data-error="password-error"
+          >
+          <button
+            id="toggle-password"
+            type="button"
+            class="btn-secondary btn-icon"
+            aria-pressed="false"
+            aria-label="Show password"
+          >
+            Show
+          </button>
+        </div>
+        <div id="password-error" class="error-msg">
+          <span role="img" aria-label="Error">!</span> Enter your Wi-Fi portal password.
+        </div>
+      </div>
+
+      <fieldset class="options-group">
+        <legend>Automation Options</legend>
+        <div class="checkbox-row">
+          <input id="auto-login" name="autoLoginEnabled" type="checkbox">
+          <label for="auto-login">Auto-login on startup and portal open</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="keepalive" name="keepaliveEnabled" type="checkbox">
+          <label for="keepalive">Periodic session keep-alive (every 1 min)</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="auto-close" name="autoCloseTab" type="checkbox">
+          <label for="auto-close">Auto-close portal tab after login</label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button id="save-btn" type="submit" class="btn-primary">Save &amp; Login</button>
+        <button id="login-now-btn" type="button" class="btn-secondary">Login Now</button>
+        <button id="logout-btn" type="button" class="btn-secondary">Logout</button>
+        <button id="clear-btn" type="button" class="btn-secondary">Clear</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
