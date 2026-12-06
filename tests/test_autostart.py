@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 from unittest.mock import patch
 
 from agent.autostart import build_task_xml, resolve_launch_command
 
 
 def test_resolve_launch_command_frozen_vs_source() -> None:
+    expected_root = str(Path(__file__).resolve().parent.parent)
     with (
         patch.object(sys, "frozen", True, create=True),
         patch.object(sys, "executable", r"C:\Apps\WifiAutoLogin.exe"),
@@ -23,7 +25,7 @@ def test_resolve_launch_command_frozen_vs_source() -> None:
         exe, args, cwd = resolve_launch_command("--once")
         assert exe.lower().endswith(("python.exe", "pythonw.exe"))
         assert args == "-m agent.main --once"
-        assert "wifi_conclusion_setup_auto" in cwd
+        assert cwd == expected_root
 
 
 def test_build_task_xml_escapes_and_parses() -> None:
